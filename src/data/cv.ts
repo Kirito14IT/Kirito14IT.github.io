@@ -169,7 +169,7 @@ const cvEn: CvData = {
       school: "School of Optical-Electrical and Computer Engineering",
       period: "2023.09 – 2027.06",
       details: [
-        "Class of 2023; currently a senior undergraduate.",
+        "Class of 2023; currently a senior undergraduate. Top 1% in the comprehensive ranking.",
         "Core academic interests: software engineering, web application development, artificial intelligence, algorithms, and high-performance programming."
       ]
     }
@@ -673,7 +673,7 @@ const cvZh: CvData = {
       school: "光电信息与计算机工程学院",
       period: "2023.09 – 2027.06",
       details: [
-        "2023 级本科生，目前大四在读。",
+        "2023 级本科生，目前大四在读。 综合排名 Top 1%。",
         "主要学术兴趣包括软件工程、Web 应用开发、人工智能、算法与高性能程序设计。"
       ]
     }

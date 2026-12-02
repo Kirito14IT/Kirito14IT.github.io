@@ -288,12 +288,11 @@ const cvEn: CvData = {
   ],
   workExperiences: [
     {
-      title: "AI Research Intern, Key Laboratory of Information Network Security, Ministry of Public Security (Third Research Institute, Shanghai)",
+      title: "AI Research Intern, Third Research Institute of the Ministry of Public Security, Shanghai",
       period: "2026.04 – present",
       bullets: [
-        { html: "<strong>Advisor:</strong> Songyang Wu" },
-        { html: "<strong>Project 1:</strong> Independently built a pipeline for joint analysis of webpage text, images, and URLs and localization of fraud evidence, producing <strong>one sole-first-author paper</strong>." },
-        { html: "<strong>Project 2:</strong> Designed a <strong>lightweight algorithm for short-text risk-topic discovery</strong>, combining character and frozen semantic features to aggregate risk evidence from group chats and enable rapid CPU-based screening." }
+        { html: "<strong>ScamWeb Multimodal Fraud Webpage Analysis</strong>: Independently built a pipeline for joint analysis of webpage text, images, and URLs and localization of fraud evidence, producing <strong>one sole-first-author paper</strong>." },
+        { html: "<strong>CST Group Chat Short-Text Risk Triage</strong>: Designed a <strong>lightweight algorithm for short-text risk-topic discovery</strong>, combining character and frozen semantic features to aggregate risk evidence from group chats and enable rapid CPU-based screening." }
       ]
     },
     {
@@ -789,12 +788,11 @@ const cvZh: CvData = {
   ],
   workExperiences: [
     {
-      title: "信息网络安全公安部重点实验室（公安部第三研究所，上海），AI 研究实习生",
+      title: "公安部第三研究所上海，AI 研究实习生",
       period: "2026.04 – 至今",
       bullets: [
-        { html: "<strong>导师：</strong>吴松洋" },
-        { html: "<strong>项目 1：</strong>独立构建网页图文与 URL 联合分析及诈骗证据定位流程，完成<strong>独立一作论文 1 篇</strong>。" },
-        { html: "<strong>项目 2：</strong>设计<strong>轻量级短文本风险主题发现算法</strong>，融合字符与冻结语义特征，聚合群聊风险证据，支持 CPU 快速筛查。" }
+        { html: "<strong>ScamWeb 诈骗网页多模态研判</strong>：独立构建网页图文与 URL 联合分析及诈骗证据定位流程，完成<strong>独立一作论文 1 篇</strong>。" },
+        { html: "<strong>CST 群聊短文本风险分诊</strong>：设计<strong>轻量级短文本风险主题发现算法</strong>，融合字符与冻结语义特征，聚合群聊风险证据，支持 CPU 快速筛查。" }
       ]
     },
     {

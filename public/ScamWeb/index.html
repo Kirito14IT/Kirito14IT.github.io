@@ -35,7 +35,6 @@
   <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
   <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
   <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol>
-  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
@@ -80,7 +79,7 @@
       <p class="venue rv"><span class="venue-mark" aria-hidden="true"></span>AAAI 2027</p>
       <h1 class="rv"><span class="h1-word">ScamWeb</span></h1>
       <p class="hero-sub rv">A Multimodal Benchmark for Grounded Understanding of Cyber-enabled Fraud Webpages</p>
-      <p class="hero-lede rv">Each scam page arrives with its URL, its title, a full-page screenshot and an audited MHTML archive. On 3,416 of them, domain experts boxed the deceptive regions and wrote down why. A model has to say whether the page is a scam, which of 25 subtypes it runs, where the evidence sits and what it shows.</p>
+      <p class="hero-lede rv">For each webpage, ScamWeb collects its URL, title, full-page screenshot and an audited MHTML archive. On 3,416 scam pages, domain experts boxed the deceptive regions and wrote down why. A model has to say whether the page is a scam, which of 25 subtypes it runs, where the evidence sits and what it shows.</p>
       <div class="authors rv">
         <p class="au-names"><a href="https://kirito14it.github.io/" target="_blank" rel="noopener">Zhihua Wang</a><sup>1,2*</sup>, <span>Nan Li</span><sup>2*</sup>, <span>Ziyang Chen</span><sup>3</sup>, <span>Yunhao Feng</span><sup>4</sup>, <span>Songyang Wu</span><sup>3†</sup></p>
         <p class="au-aff"><span><sup>1</sup>University of Shanghai for Science and Technology</span><span><sup>2</sup>Fudan University</span><span><sup>3</sup>The Third Research Institute of the Ministry of Public Security</span><span><sup>4</sup>Alibaba Group</span></p>
@@ -90,7 +89,6 @@
         <a class="btn primary" href="/papers/scamweb.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-file"/></svg><span>Paper</span></a>
         <a class="btn" href="https://github.com/Kirito14IT/ScamWeb" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg><span>Code</span></a>
         <a class="btn" href="https://huggingface.co/datasets/kirco567/ScamWeb-Dataset" target="_blank" rel="noopener"><svg class="ic"><use href="#i-db"/></svg><span>Dataset</span></a>
-        <a class="btn" href="#cite"><svg class="ic"><use href="#i-quote"/></svg><span>BibTeX</span></a>
       </div>
     </div>
 
@@ -617,8 +615,8 @@
     <header class="sec-head g">
       <div class="folio rv"><span class="folio-n">08</span><span class="folio-t">Get started</span></div>
       <div class="sec-title rv">
-        <h2>Browse the records, or stream them without downloading 29.73&nbsp;GB.</h2>
-        <p class="deck">The Hugging Face release holds the 5,658-page benchmark in the <code>samples</code> configuration and supporting annotation files in <code>artifacts</code>, both under the <code>full</code> split: 79 Zstd-compressed Parquet shards, about 29.73&nbsp;GB, with original media stored as bytes. A 1&nbsp;MB <code>preview</code> configuration repeats the records&rsquo; text fields for the viewer below.</p>
+        <h2>Browse or stream the benchmark records.</h2>
+        <p class="deck">The Hugging Face dataset provides screenshots, metadata and expert annotations for 5,658 pages in <code>samples</code>, along with supporting annotation files in <code>artifacts</code>. To request the original webpage source archives (MHTML), contact the paper&rsquo;s coauthors.</p>
       </div>
     </header>
     <div class="viewer rv" id="viewer" data-ev="Live from Hugging Face">
@@ -631,7 +629,7 @@
         <iframe src="https://huggingface.co/datasets/kirco567/ScamWeb-Dataset/embed/viewer/preview/full" title="Hugging Face dataset viewer: kirco567/ScamWeb-Dataset, preview configuration, full split" width="100%" height="560" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
       </div>
     </div>
-    <p class="note viewer-note rv">The official Hugging Face viewer, loaded from huggingface.co. It shows the <code>preview</code> subset: the metadata and expert annotations of all 5,658 records, scam pages first. Screenshots and MHTML archives live in <code>samples</code>. Scam URLs appear there as plain text: open them only inside an isolated research environment.</p>
+    <p class="note viewer-note rv">The Hugging Face viewer shows the <code>preview</code> subset with metadata and expert annotations for all 5,658 records, scam pages first. Scam URLs appear as plain text. Open them only inside an isolated research environment.</p>
 
     <div class="g start">
       <div class="code rv">
@@ -679,7 +677,7 @@ python -m scammark.run_experiment \
       </div>
       <div class="facts rv">
         <dl>
-          <div><dt><code>samples</code></dt><dd><b class="num">5,658</b> rows: metadata, screenshot, MHTML and expert annotations</dd></div>
+          <div><dt><code>samples</code></dt><dd><b class="num">5,658</b> rows: metadata, screenshots and expert annotations</dd></div>
           <div><dt><code>artifacts</code></dt><dd><b class="num">7,845</b> rows: machine annotations, collection workbook, annotation documentation</dd></div>
           <div><dt><code>preview</code></dt><dd><b class="num">5,658</b> rows: the records&rsquo; text fields and expert annotations, 1&nbsp;MB, for browsing</dd></div>
           <div><dt>Supervised split</dt><dd>Fixed 70&nbsp;/&nbsp;15&nbsp;/&nbsp;15 partition, versioned in the code repository</dd></div>
@@ -703,25 +701,6 @@ python -m scammark.run_experiment \
         </ul>
         <p><a href="https://github.com/Kirito14IT/ScamWeb/blob/main/SECURITY.md" target="_blank" rel="noopener">Read SECURITY.md<svg class="ic"><use href="#i-arrow"/></svg></a></p>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 09 CITE ================= -->
-<section id="cite" class="sec">
-  <div class="wrap">
-    <header class="sec-head g">
-      <div class="folio rv"><span class="folio-n">09</span><span class="folio-t">Citation</span></div>
-      <div class="sec-title rv"><h2>Cite ScamWeb.</h2></div>
-    </header>
-    <div class="bib rv">
-      <button class="copy" type="button" data-copy="bibtex" aria-label="Copy BibTeX"><svg class="ic"><use href="#i-copy"/></svg><span>Copy</span></button>
-<pre id="bibtex"><code>@inproceedings{wang2027scamweb,
-  title     = {ScamWeb: A Multimodal Benchmark for Grounded Understanding of Cyber-enabled Fraud Webpages},
-  author    = {Wang, Zhihua and Li, Nan and Chen, Ziyang and Feng, Yunhao and Wu, Songyang},
-  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
-  year      = {2027}
-}</code></pre>
     </div>
   </div>
 </section>

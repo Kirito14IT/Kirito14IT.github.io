@@ -1,23 +1,23 @@
 {
-  "schemaVersion": 1,
-  "resumes": {
-    "en": {
-      "path": "/cv/ZhihuaWang_cv_en.pdf",
-      "updatedDate": "2026-12-02",
-      "sha256": "ecf9d9009dfde5367c11a71f37747f2d22adb642585ea8913ab1f8db90f30071",
-      "pageCount": 2
-    },
-    "zh": {
-      "path": "/cv/ZhihuaWang_cv_cn_concise.pdf",
-      "updatedDate": "2026-12-02",
-      "sha256": "5307d2bf5e1e818c50ade61145bde4a6553d57386abcd175bb49dc59e3f70895",
-      "pageCount": 1
-    },
-    "zhDetailed": {
-      "path": "/cv/ZhihuaWang_cv_cn.pdf",
-      "updatedDate": "2026-12-04",
-      "sha256": "7a4af728cdf7d4cc96ad0c6fa969a20adccd466346397d02ce7f8fa2194bce0f",
-      "pageCount": 2
-    }
-  }
+    "schemaVersion":  1,
+    "resumes":  {
+                    "en":  {
+                               "path":  "/cv/ZhihuaWang_cv_en.pdf",
+                               "updatedDate":  "2026-12-02",
+                               "sha256":  "ecf9d9009dfde5367c11a71f37747f2d22adb642585ea8913ab1f8db90f30071",
+                               "pageCount":  2
+                           },
+                    "zh":  {
+                               "path":  "/cv/ZhihuaWang_cv_cn_concise.pdf",
+                               "updatedDate":  "2026-12-02",
+                               "sha256":  "5307d2bf5e1e818c50ade61145bde4a6553d57386abcd175bb49dc59e3f70895",
+                               "pageCount":  1
+                           },
+                    "zhDetailed":  {
+                                       "path":  "/cv/ZhihuaWang_cv_cn.pdf",
+                                       "updatedDate":  "2026-12-07",
+                                       "sha256":  "a428d2445d3519850f26115e80bd2d4372c72fbc03977c6863868980936949fe",
+                                       "pageCount":  2
+                                   }
+                }
 }

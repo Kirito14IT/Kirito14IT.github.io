@@ -516,7 +516,7 @@ const cvEn: CvData = {
     {
       ...publicationCredits.scamWeb,
       title: "ScamWeb: A Multimodal Benchmark for Grounded Understanding of Cyber-enabled Fraud Webpages",
-      status: "AAAI 2027; Will be accepted(accept*4)",
+      status: "AAAI 2027 · Accept",
       role: "Co-first author",
       url: scamWebPaperUrl,
       links: [{ label: "Paper", url: scamWebPaperUrl }, { label: "GitHub", url: scamWebUrl }, { label: "Hugging Face", url: scamWebDatasetUrl }, { label: "Project Page", ...scamWebProject }],
@@ -1016,7 +1016,7 @@ const cvZh: CvData = {
     {
       ...publicationCredits.scamWeb,
       title: "ScamWeb: A Multimodal Benchmark for Grounded Understanding of Cyber-enabled Fraud Webpages",
-      status: "AAAI 2027; Will be accepted(accept*4)",
+      status: "AAAI 2027 · Accept",
       role: "共同第一作者",
       url: scamWebPaperUrl,
       links: [{ label: "Paper", url: scamWebPaperUrl }, { label: "GitHub", url: scamWebUrl }, { label: "Hugging Face", url: scamWebDatasetUrl }, { label: "项目主页", ...scamWebProject }],

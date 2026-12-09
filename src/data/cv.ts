@@ -12,6 +12,7 @@ const yuGangJiangUrl = "https://baike.baidu.com/item/%E5%A7%9C%E8%82%B2%E5%88%9A
 const tipUrl = "https://signalprocessingsociety.org/publications-resources/ieee-transactions-image-processing";
 const jingfengZhangUrl = "https://zjfheart.github.io/";
 const gassUrl = "https://www.gass.ac.cn/gass/index.html";
+const scamWebTitle = "ScamWeb: A Multimodal Benchmark for Grounded Understanding of Cyber-enabled Fraud Webpages";
 const scamWebUrl = "https://github.com/Kirito14IT/ScamWeb";
 const scamWebPaperUrl = "/papers/scamweb.pdf";
 const scamWebDatasetUrl = "https://huggingface.co/datasets/kirco567/ScamWeb-Dataset";
@@ -175,6 +176,11 @@ const cvEn: CvData = {
     }
   ],
   news: [
+    {
+      date: "2026.12.09",
+      emoji: "🎉",
+      html: `Our paper <a href="${scamWebPaperUrl}" target="_blank" rel="noopener noreferrer"><strong>${scamWebTitle}</strong></a> was accepted at <strong>AAAI 2027</strong>!`
+    },
     {
       date: "2026.11.04",
       emoji: "📣",
@@ -515,7 +521,7 @@ const cvEn: CvData = {
     },
     {
       ...publicationCredits.scamWeb,
-      title: "ScamWeb: A Multimodal Benchmark for Grounded Understanding of Cyber-enabled Fraud Webpages",
+      title: scamWebTitle,
       status: "AAAI 2027 · Accept",
       role: "Co-first author",
       url: scamWebPaperUrl,
@@ -678,6 +684,11 @@ const cvZh: CvData = {
     }
   ],
   news: [
+    {
+      date: "2026.12.09",
+      emoji: "🎉",
+      html: `我们的论文《<a href="${scamWebPaperUrl}" target="_blank" rel="noopener noreferrer"><strong>${scamWebTitle}</strong></a>》获 <strong>AAAI 2027</strong> 录用！`
+    },
     {
       date: "2026.11.04",
       emoji: "📣",
@@ -1015,7 +1026,7 @@ const cvZh: CvData = {
     },
     {
       ...publicationCredits.scamWeb,
-      title: "ScamWeb: A Multimodal Benchmark for Grounded Understanding of Cyber-enabled Fraud Webpages",
+      title: scamWebTitle,
       status: "AAAI 2027 · Accept",
       role: "共同第一作者",
       url: scamWebPaperUrl,

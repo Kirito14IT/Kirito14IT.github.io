@@ -3,20 +3,20 @@
     "resumes":  {
                     "en":  {
                                "path":  "/cv/ZhihuaWang_cv_en.pdf",
-                               "updatedDate":  "2026-12-08",
-                               "sha256":  "e9780d554034267f5f3679bb564243b2f493d8a5dc77e70b5bff49c3832c651d",
+                               "updatedDate":  "2026-12-09",
+                               "sha256":  "b51ca79e1a2079b3af1b74385181be79dbc291816154a519bedb2231791cc75b",
                                "pageCount":  2
                            },
                     "zh":  {
                                "path":  "/cv/ZhihuaWang_cv_cn_concise.pdf",
-                               "updatedDate":  "2026-12-07",
-                               "sha256":  "1a58169f8a95486ff404a4f08c4087a0af55250648bdbe3a80b58178d464c05a",
+                               "updatedDate":  "2026-12-09",
+                               "sha256":  "80f61ddba96677f53b82de63a5304cc3cc52a017264c7d030f830bbf5cfe5a93",
                                "pageCount":  1
                            },
                     "zhDetailed":  {
                                        "path":  "/cv/ZhihuaWang_cv_cn.pdf",
-                                       "updatedDate":  "2026-12-08",
-                                       "sha256":  "8038ad3c9e05bdfe9da5c15e58f1c68e6dda8b8d6f35f2155f8cea637ca0e840",
+                                       "updatedDate":  "2026-12-09",
+                                       "sha256":  "2a744b7f7287285eadf9338cc3a5fecab550a8e2c860e7400e94453834e8a95e",
                                        "pageCount":  2
                                    }
                 }

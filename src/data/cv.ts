@@ -66,6 +66,7 @@ const publicationCredits = {
     authors: ["Zhihua Wang", "Yifeng Gao", "Yunhao Feng", "Rui Pan", "Zhouyuan Ma", "Baiheng Zhao", "Zixing Chen", "Yanping Li", "Yizhang Liu", "Xingjun Ma"],
     homepageAuthors: ["Zhihua Wang", "Yifeng Gao", "Yunhao Feng", "Rui Pan", "Zhouyuan Ma", "Baiheng Zhao", "Zixing Chen", "Yanping Li", "Yizhang Liu", "Xingjun Ma"],
     correspondingAuthor: "Xingjun Ma",
+    homepageRatings: [],
     date: "2026.06.03"
   },
   mangrove: { authors: ["Zhihua Wang"], date: "2026" }
@@ -546,6 +547,7 @@ const cvEn: CvData = {
       ...publicationCredits.sfmambaNet,
       title: sfmambaNetTitle,
       status: "Under review at IEEE Transactions on Image Processing (TIP) · arXiv preprint",
+      homepageStatus: "arXiv preprint",
       role: "First author",
       url: "https://doi.org/10.48550/arXiv.2606.04493",
       links: [{ label: "arXiv", url: "https://arxiv.org/abs/2606.04493" }, { label: "GitHub", url: sfmambanetCodeUrl }, { label: "Project Page", ...sfmambanetProject }],
@@ -1051,6 +1053,7 @@ const cvZh: CvData = {
       ...publicationCredits.sfmambaNet,
       title: sfmambaNetTitle,
       status: "IEEE Transactions on Image Processing (TIP) 在审 · arXiv 预印本",
+      homepageStatus: "arXiv 预印本",
       role: "第一作者",
       url: "https://doi.org/10.48550/arXiv.2606.04493",
       links: [{ label: "arXiv", url: "https://arxiv.org/abs/2606.04493" }, { label: "GitHub", url: sfmambanetCodeUrl }, { label: "项目主页", ...sfmambanetProject }],

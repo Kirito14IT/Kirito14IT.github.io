@@ -157,7 +157,7 @@ svg{overflow:visible}
 /* overview, notes dock */
 #overview{position:absolute;inset:0;background:#fff;z-index:50;padding:100px 80px 40px}
 #overview[hidden]{display:none}
-.ov-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 24px}
+.ov-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 24px}
 .ov-card{text-align:left;border:0;border-top:1px solid #000;background:none;padding:12px 0 16px;cursor:pointer;min-height:182px}
 .ov-card b{font-family:var(--cn);font-size:42px;line-height:.9;display:block}
 .ov-card span{display:block;font-size:13px;color:var(--ink-3);margin:10px 0 4px}
@@ -322,6 +322,30 @@ table.t tr.me td:first-child{box-shadow:inset 4px 0 0 var(--acc);padding-left:12
 .kp-row span{display:block;font-size:14px;margin-top:8px;color:#000}
 .kp-row em{display:block;font-style:normal;font-size:13px;color:var(--ink-3);margin-top:2px}
 
+/* 06 改进 · λ warmup */
+.wu-txt{grid-column:1/6}
+.wu-b{border-top:1px solid #000;padding:14px 0 30px}
+.wu-l{font-size:15px;font-weight:700;color:var(--ink-3);letter-spacing:.04em;margin-bottom:10px}
+.wu-fix .wu-l{color:var(--acc)}
+.wu-b p:not(.wu-l){font-size:23px;line-height:1.62;color:var(--ink-2)}
+.wu-fix p:not(.wu-l){color:#000}
+.wu-vis{grid-column:7/13;border-top:1px solid #000;padding-top:14px}
+.wu-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.wu-key{display:inline-flex;align-items:center;font-size:14px;color:var(--ink-2);margin-right:24px}
+.wu-key i{display:inline-block;width:26px;border-top:3px solid var(--acc);margin-right:8px}
+.wu-key i.fx{border-top:2px dashed #959595}
+#wu-svg{display:block;width:100%;height:auto;overflow:visible}
+.wu-warm{fill:none;stroke:var(--acc);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.wu-fixed{stroke:#959595;stroke-width:2;stroke-dasharray:7 6}
+.wu-cur{stroke:#000;stroke-width:1}
+.wu-dot{fill:var(--acc);stroke:#fff;stroke-width:2}
+.wu-dot0{fill:#959595;stroke:#fff;stroke-width:2}
+.wu-val{font-size:15px;font-weight:700;fill:#000;font-variant-numeric:tabular-nums}
+.wu-mk{fill:var(--acc)}
+.wu-ph{font-size:17px;font-weight:700;fill:#000}
+.wu-base{stroke:#000;stroke-width:1}
+.wu-bar.up{fill:var(--acc)} .wu-bar.dn,.wu-bar.eq{fill:#959595}
+.wu-hit{fill:#fff;fill-opacity:0;pointer-events:all;cursor:ew-resize}
 @media (prefers-reduced-motion:reduce){.rv,.slide.on .rv,[data-b]{transition:none!important;transform:none!important}}
 </style>
 </head>
@@ -459,9 +483,24 @@ table.t tr.me td:first-child{box-shadow:inset 4px 0 0 var(--acc);padding-left:12
   
 </section>
 
-<!-- ============ 06 实验 ============ -->
+<!-- ============ 06 改进 · λ 动态退火 ============ -->
+<section class="slide" id="s-lam" data-sec="改进" data-kick="进一步改进点" data-title="λ 动态退火">
+  <header class="sh"><div class="folio">06</div><div class="hd"><p class="kick">进一步改进点</p><h2>λ 动态退火</h2></div></header>
+  <div class="grid">
+    <div class="wu-txt">
+      <div class="wu-b rv" style="--d:0"><p class="wu-l">还存在的问题</p><p>AgentReOPSD 靠模型自己当 Teacher，但 3B 底座能力较弱，训练早期哪怕给了特权上下文，Self-Teacher 给的 log-prob 差也往往噪声很大；固定 OPSD 权重 λ 容易在早期把噪声放大。</p></div>
+      <div class="wu-b wu-fix rv" style="--d:1"><p class="wu-l">改进</p><p>给 λ 加 Warmup 调度（前期小 λ 靠 GRPO 稳住基本格式和探索，后期抬高 λ 做精细 turn 信用分配）；避免小模型自蒸馏初期失效问题。</p></div>
+    </div>
+    <div class="wu-vis rv" style="--d:2">
+      <div class="wu-head"><div><span class="wu-key"><i></i>Warmup λ</span><span class="wu-key"><i class="fx"></i>固定 λ = 0.5</span></div><span class="cap">示意</span></div>
+      <svg id="wu-svg" viewBox="0 0 708 556" role="img" aria-label="示意：训练过程中 λ 的 Warmup 调度与固定 λ，以及对应的每轮权重"></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 实验 ============ -->
 <section class="slide" id="s6" data-sec="实验" data-kick="实验" data-title="三个环境 × 两个尺度的训练、评测与机制消融">
-  <header class="sh"><div class="folio">06</div><div class="hd"><p class="kick">实验</p><h2>三个环境 × 两个尺度的训练、评测与机制消融</h2></div></header>
+  <header class="sh"><div class="folio">07</div><div class="hd"><p class="kick">实验</p><h2>三个环境 × 两个尺度的训练、评测与机制消融</h2></div></header>
   <div class="pipe rv" style="--d:0">
     <div class="pk" id="pk"></div>
     <article class="pb"><b class="n">1</b><h3>多轮采样</h3><p>vLLM 与环境多轮交互，每个任务一组 G = 8 条轨迹。</p></article>
@@ -480,9 +519,9 @@ table.t tr.me td:first-child{box-shadow:inset 4px 0 0 var(--acc);padding-left:12
   
 </section>
 
-<!-- ============ 07 实验 · 主结果 ============ -->
+<!-- ============ 08 实验 · 主结果 ============ -->
 <section class="slide" id="s7" data-sec="实验" data-kick="实验 · 主结果（3 个环境 × 2 个尺度）" data-title="8 项汇总指标，全部超过 GRPO、RLSD 与 Skill-SD">
-  <header class="sh"><div class="folio">07</div><div class="hd"><p class="kick">实验 · 主结果（3 个环境 × 2 个尺度）</p><h2>8 项汇总指标，全部超过 GRPO、RLSD 与 Skill-SD</h2></div></header>
+  <header class="sh"><div class="folio">08</div><div class="hd"><p class="kick">实验 · 主结果（3 个环境 × 2 个尺度）</p><h2>8 项汇总指标，全部超过 GRPO、RLSD 与 Skill-SD</h2></div></header>
   <div class="ctrls rv" style="--d:0">
     <div class="seg" id="rs-scale"><button type="button" class="on" data-v="7B">Qwen2.5-7B</button><button type="button" data-v="3B">Qwen2.5-3B</button></div>
     <div class="seg" id="rs-view"><button type="button" class="on" data-v="chart">图</button><button type="button" data-v="table">表</button></div>
@@ -494,9 +533,9 @@ table.t tr.me td:first-child{box-shadow:inset 4px 0 0 var(--acc);padding-left:12
   
 </section>
 
-<!-- ============ 08 实验 · 长程 ============ -->
+<!-- ============ 09 实验 · 长程 ============ -->
 <section class="slide" id="s8" data-sec="实验" data-kick="实验 · 长程" data-title="任务越长，差距越大：每多 1 轮，成功率只掉 0.54 个点">
-  <header class="sh"><div class="folio">08</div><div class="hd"><p class="kick">实验 · 长程</p><h2>任务越长，差距越大：每多 1 轮，成功率只掉 0.54 个点</h2></div></header>
+  <header class="sh"><div class="folio">09</div><div class="hd"><p class="kick">实验 · 长程</p><h2>任务越长，差距越大：每多 1 轮，成功率只掉 0.54 个点</h2></div></header>
   <div class="grid">
     <div class="panel rv" style="--d:0;grid-column:1/7">
       <h4>成功率随轮数的拟合斜率</h4>
@@ -512,9 +551,9 @@ table.t tr.me td:first-child{box-shadow:inset 4px 0 0 var(--acc);padding-left:12
   
 </section>
 
-<!-- ============ 09 实验 · 消融 ============ -->
+<!-- ============ 10 实验 · 消融 ============ -->
 <section class="slide" id="s9" data-sec="实验" data-kick="实验 · 消融" data-title="拆掉任一零件都会掉点；去掉方向或先验，甚至不如 GRPO">
-  <header class="sh"><div class="folio">09</div><div class="hd"><p class="kick">实验 · 消融</p><h2>拆掉任一零件都会掉点；去掉方向或先验，甚至不如 GRPO</h2></div></header>
+  <header class="sh"><div class="folio">10</div><div class="hd"><p class="kick">实验 · 消融</p><h2>拆掉任一零件都会掉点；去掉方向或先验，甚至不如 GRPO</h2></div></header>
   <div class="grid">
     <svg id="ab-svg" class="rv" style="--d:0" viewBox="0 0 952 500" role="img" aria-label="机制消融"></svg>
     <div class="ab-side">
@@ -526,9 +565,9 @@ table.t tr.me td:first-child{box-shadow:inset 4px 0 0 var(--acc);padding-left:12
   
 </section>
 
-<!-- ============ 10 结论 · 反思 ============ -->
+<!-- ============ 11 结论 · 反思 ============ -->
 <section class="slide" id="s10" data-sec="结论 · 反思" data-kick="结论 · 反思" data-title="把局部的自蒸馏信号，变成依赖历史、有界的轮级信用">
-  <header class="sh"><div class="folio">10</div><div class="hd"><p class="kick">结论 · 反思</p><h2>把局部的自蒸馏信号，变成依赖历史、有界的轮级信用</h2></div></header>
+  <header class="sh"><div class="folio">11</div><div class="hd"><p class="kick">结论 · 反思</p><h2>把局部的自蒸馏信号，变成依赖历史、有界的轮级信用</h2></div></header>
   <div class="grid cr">
     <div style="grid-column:1/7">
       <p class="lab rv" style="--d:0">结论</p>
@@ -1109,6 +1148,76 @@ function drawAbl(anim) {
   });
 }
 
+/* ================= 06 改进 · λ warmup (illustrative) ================= */
+const WU = { T: 8000, HOLD: 2600, P0: .18, P1: .6, L0: .05, L1: .5, b: .2, s: [], E: null, t0: 0, raf: 0, scrub: null };
+const wuEase = x => (1 - Math.cos(Math.PI * clamp(x, 0, 1))) / 2;
+const wuLam = p => WU.L0 + (WU.L1 - WU.L0) * wuEase((p - WU.P0) / (WU.P1 - WU.P0));
+/* how much of w_k is real signal: early on the teacher gap is mostly noise */
+const wuRel = p => { const x = clamp((p - .1) / .45, 0, 1); return x * x * (3 - 2 * x); };
+const wuNoise = (k, t) => .6 * Math.sin(2 * Math.PI * ((.9 + .13 * k) * t + .618 * k)) + .4 * Math.sin(2 * Math.PI * ((1.7 + .07 * k) * t + .3 + 1.236 * k));
+function wuBuild() {
+  const svg = $('#wu-svg'); svg.innerHTML = '';
+  WU.s = credit(BASE_E, { B0: .5, gamma: .95, lambda: 1, b: WU.b, A: 1 }).w.map(v => (v - 1) / WU.b);
+  const X0 = 56, X1 = 690, Y0 = 30, Y1 = 210, BX0 = 130, BX1 = 690, yF = 340, yW = 450;
+  const xp = p => X0 + p * (X1 - X0), yl = v => Y1 - v / .6 * (Y1 - Y0);
+  el('line', { x1: X0, x2: X1, y1: Y1, y2: Y1, class: 'axis' }, svg);
+  tx(svg, X0 - 10, yl(0) + 4, '0', { class: 'tick', 'text-anchor': 'end' });
+  tx(svg, X0 - 10, yl(.5) + 4, '0.5', { class: 'tick', 'text-anchor': 'end' });
+  tx(svg, X0 - 10, Y0 - 10, 'λ', { class: 'axl', 'text-anchor': 'end' });
+  tx(svg, xp(.12), Y1 + 22, '前期', { class: 'axl', 'text-anchor': 'middle' });
+  tx(svg, xp(.78), Y1 + 22, '后期', { class: 'axl', 'text-anchor': 'middle' });
+  tx(svg, X1, Y1 + 22, '训练进度 →', { class: 'axl', 'text-anchor': 'end' });
+  el('line', { x1: X0, x2: X1, y1: yl(WU.L1), y2: yl(WU.L1), class: 'wu-fixed' }, svg);
+  let d = ''; for (let i = 0; i <= 80; i++) { const p = i / 80; d += (i ? 'L' : 'M') + xp(p).toFixed(1) + ' ' + yl(wuLam(p)).toFixed(1); }
+  el('path', { d, class: 'wu-warm' }, svg);
+  const cur = el('line', { x1: X0, x2: X0, y1: Y0 - 6, y2: Y1, class: 'wu-cur' }, svg);
+  const dF = el('circle', { cx: X0, cy: yl(WU.L1), r: 6, class: 'wu-dot0' }, svg);
+  const dW = el('circle', { cx: X0, cy: yl(WU.L0), r: 7, class: 'wu-dot' }, svg);
+  const val = tx(svg, X0 + 12, yl(WU.L0) - 12, '', { class: 'wu-val' });
+  el('rect', { x: 0, y: 258, width: 10, height: 10, class: 'wu-mk' }, svg);
+  const ph = tx(svg, 18, 268, '', { class: 'wu-ph' });
+  const step = (BX1 - BX0) / BASE_E.length, bw = 24, bF = [], bW = [];
+  [[yF, '固定 λ = 0.5', bF], [yW, 'Warmup λ', bW]].forEach(([y, lab, arr]) => {
+    tx(svg, 0, y + 5, lab, { class: 'rl' });
+    BASE_E.forEach((_, k) => arr.push(el('rect', { x: BX0 + step * (k + .5) - bw / 2, y, width: bw, height: 1, class: 'wu-bar eq' }, svg)));
+    el('line', { x1: BX0, x2: BX1, y1: y, y2: y, class: 'wu-base' }, svg);
+  });
+  BASE_E.forEach((_, k) => tx(svg, BX0 + step * (k + .5), yW + 70, pad(k + 1), { class: 'tick', 'text-anchor': 'middle' }));
+  txs(svg, 0, 548, [['每轮权重 1 + λ(w', ''], ['k', 'sub'], [' − 1)，基线 1.00 即 GRPO', '']], { class: 'rl2' });
+  /* hover the λ chart to hold one stage of training; leaving resumes from there */
+  const hit = el('rect', { x: X0, y: 0, width: X1 - X0, height: Y1 + 30, class: 'wu-hit' }, svg);
+  const scrubTo = ev => { const p = clamp((svgPoint(svg, ev).x - X0) / (X1 - X0), 0, 1); WU.scrub = p; if (RM || !WU.raf) wuRender(p, performance.now() / 1000); };
+  hit.addEventListener('pointermove', scrubTo); hit.addEventListener('pointerdown', scrubTo);
+  hit.addEventListener('pointerleave', () => { if (WU.scrub == null) return; WU.t0 = performance.now() - WU.scrub * WU.T; WU.scrub = null; });
+  WU.E = { xp, yl, cur, dF, dW, val, ph, bF, bW, yF, yW };
+}
+const wuBar = (r, base, dv) => { const h = Math.max(1, Math.abs(dv) * 440); r.setAttribute('y', dv > 0 ? base - h : base); r.setAttribute('height', h); r.setAttribute('class', 'wu-bar ' + (dv > .002 ? 'up' : dv < -.002 ? 'dn' : 'eq')); };
+function wuRender(p, ts) {
+  const E = WU.E, lam = wuLam(p), c = wuRel(p), x = E.xp(p), yw = E.yl(lam), right = p > .8;
+  E.cur.setAttribute('x1', x); E.cur.setAttribute('x2', x);
+  E.dF.setAttribute('cx', x); E.dW.setAttribute('cx', x); E.dW.setAttribute('cy', yw);
+  E.val.setAttribute('x', right ? x - 12 : x + 12); E.val.setAttribute('y', yw - 12); E.val.setAttribute('text-anchor', right ? 'end' : 'start');
+  E.val.textContent = 'λ = ' + lam.toFixed(2);
+  E.ph.textContent = p < .4 ? '前期小 λ：靠 GRPO 稳住基本格式和探索' : '后期抬高 λ：做精细 turn 信用分配';
+  WU.s.forEach((s, k) => {
+    const w = clamp(1 + WU.b * ((1 - c) * wuNoise(k, ts) + c * s), 1 - WU.b, 1 + WU.b);
+    wuBar(E.bF[k], E.yF, WU.L1 * (w - 1));
+    wuBar(E.bW[k], E.yW, lam * (w - 1));
+  });
+}
+function wuFrame(now) {
+  if (slides[cur]?.id !== 's-lam') { WU.raf = 0; return; }
+  const p = WU.scrub ?? Math.min(1, ((now - WU.t0) % (WU.T + WU.HOLD)) / WU.T);
+  wuRender(p, now / 1000);
+  WU.raf = requestAnimationFrame(wuFrame);
+}
+function wuStart() {
+  if (!WU.E) wuBuild();
+  WU.t0 = performance.now(); WU.scrub = null;
+  if (RM) { wuRender(.12, 0); return; }
+  if (!WU.raf) WU.raf = requestAnimationFrame(wuFrame);
+}
+
 /* ================= slides & navigation ================= */
 const slides = $$('.slide'), N = slides.length;
 let cur = -1, step = 0;
@@ -1119,6 +1228,7 @@ const HOOKS = {
   s3: { enter(s) { drawFlaws(s, true); }, step(s) { drawFlaws(s, true, s); } },
   s4: { enter(s) { drawMB(true); mbSet(s, true); }, step(s) { mbSet(s, true); } },
   s5: { enter(s) { Object.assign(LV, { es: BASE_E.slice(), out: 1, lambda: .5 }); lvSync(); s5Step(s, true); }, step(s) { s5Step(s, true); } },
+  's-lam': { enter() { wuStart(); } },
   s6: { enter() { const pk = $('#pk'); if (RM) { pk.style.opacity = 1; pk.style.left = 'calc(100% - 12px)'; return; } pk.style.animation = 'none'; reflow(pk); pk.style.animation = 'pk 2.6s var(--ease) .5s 1 both'; } },
   s7: { enter() { rsScale = '7B'; setSeg('#rs-scale', '7B'); setSeg('#rs-view', 'chart'); $('#rs-svg').style.display = 'block'; $('#rs-table').hidden = true; RS[0] && METRICS.forEach((M, p) => RS[p].dots.forEach((d, i) => moveTo(d.dg, RS[p].sx(M.d[0]), rsY(i), false))); $$('#rs-svg g').forEach(reflow); rsUpdate(true); } },
   s8: { enter() { drawSlope(true); drawSub(true); } },

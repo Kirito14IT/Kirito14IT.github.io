@@ -4,12 +4,15 @@ import type { Locale } from "@i18n/index";
 
 const { locale } = Astro.props as { locale: Locale };
 const isChinese = locale === "zh";
-const languages = ["en", "zh"] as const;
 // The primary Chinese CV is the detailed version; the concise one is in CollapsedResume.
 const labels = {
   zh: { title: "中文简历", language: "zh-CN", filename: "ZhihuaWang_cv_cn.pdf", manifestKey: "zhDetailed" },
   en: { title: "English CV", language: "en", filename: "ZhihuaWang_cv_en.pdf", manifestKey: "en" }
 } as const;
+const languages = (["en", "zh"] as const).filter((language) => {
+  const resume = manifest.resumes[labels[language].manifestKey];
+  return !("published" in resume && resume.published === false);
+});
 ---
 
 <div class="resume-downloads">

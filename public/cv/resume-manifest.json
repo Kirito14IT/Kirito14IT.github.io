@@ -17,7 +17,8 @@
                                        "path":  "/cv/ZhihuaWang_cv_cn.pdf",
                                        "updatedDate":  "2026-12-09",
                                        "sha256":  "edeea78949801f5b95de795379a740ef64e14c8b37e030263b434582eadd18e2",
-                                       "pageCount":  2
+                                       "pageCount":  2,
+                                       "published":  false
                                    }
                 }
 }

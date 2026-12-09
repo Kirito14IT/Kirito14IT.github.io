@@ -244,6 +244,10 @@ p.mb-foot{display:flex;align-items:flex-start;margin-top:14px;font-size:16.5px;l
 .stg h3{font-size:19px;margin:10px 0 6px}
 .stg p{font-size:14.5px;line-height:1.55;color:var(--ink-3);transition:color .3s}
 .stg p.eq{font-size:16px;color:#000;margin-top:auto;padding-top:8px}
+/* card 3 labels its two terms from above, so its formula line stays level with cards 1 and 2 */
+.stg .tm{position:relative;display:inline-block}
+.stg .tm::before{content:"";position:absolute;left:0;right:0;top:-5px;height:4px;border:1px solid var(--ink-4);border-bottom:0}
+.stg .tl{position:absolute;left:0;bottom:calc(100% + 7px);font-size:12px;line-height:1.2;font-style:normal;color:var(--ink-3);white-space:nowrap}
 .stg.act{border-top:4px solid var(--acc);padding-top:9px}
 .stg.act .n,.stg.act p{color:#000}
 .stg.done .n{color:#000}
@@ -439,7 +443,7 @@ table.t tr.me td:first-child{box-shadow:inset 4px 0 0 var(--acc);padding-left:12
   <div class="grid">
     <article class="stg rv" style="--d:0;grid-column:1/5"><b class="n">1</b><h3>按步汇总证据</h3><p>同一模型闭卷、开卷各打一次分，一整步回复的 token 差值求和。</p><p class="eq"><var>e</var><sub><var>k</var></sub> = Σ<sub><var>t</var></sub> [log π(<var>y</var><sub><var>t</var></sub> | <var>h</var><sup>+</sup>) − log π(<var>y</var><sub><var>t</var></sub> | <var>h</var>)]</p></article>
     <article class="stg rv" style="--d:1;grid-column:5/9"><b class="n">2</b><h3>结合历史更新胜率</h3><p>从组内成功率 <var>B</var><sub>0</sub> 出发，在对数几率里逐步累积，得到成功信念 <var>B</var><sub><var>k</var></sub>，即实时胜率。</p><p class="eq"><var>B</var><sub><var>k</var></sub> = σ(logit <var>B</var><sub>0</sub> + Σ<sub><var>j</var>≤<var>k</var></sub> γ<sup><var>k</var>−<var>j</var></sup> <var>e</var><sub><var>j</var></sub>)</p></article>
-    <article class="stg rv" style="--d:2;grid-column:9/13"><b class="n">3</b><h3>按胜率变化调权重</h3><p>ΔB<sub>k</sub> 乘结果方向、轨迹内标准化并截断，只缩放 GRPO 优势。</p><p class="eq">Ã<sub><var>k</var></sub> = <var>A</var> · [(1 − λ) + λ · clip(1 + <var>b</var>·<var>z</var><sub><var>k</var></sub>)]</p></article>
+    <article class="stg rv" style="--d:2;grid-column:9/13"><b class="n">3</b><h3>按胜率变化调权重</h3><p>ΔB<sub>k</sub> 乘结果方向、轨迹内标准化，截断成 <var>w</var><sub><var>k</var></sub> ∈ [0.8, 1.2]。</p><p class="eq">Ã<sub><var>k</var></sub> = λ · <span class="tm"><span class="tl">OPSD 轮级优势</span><var>A</var><sub>seq</sub>(<var>w</var><sub><var>k</var></sub> − 1)</span> + <span class="tm"><span class="tl">GRPO 序列级优势</span><var>A</var><sub>seq</sub></span></p></article>
   </div>
   <div class="sd rv" style="--d:3"><svg id="s5-svg" viewBox="0 0 1440 400" role="img" aria-label="示意轨迹的证据、成功信念、信念变化与权重"></svg></div>
   <div class="s5-foot rv" style="--d:4">
@@ -851,7 +855,7 @@ function makeTraj(svg, L, onEdit) {
   txs(layer.B, 0, R.B[0] + 14, [['成功信念 B', ''], ['k', 'sub']], { class: 'rl' });
   txs(layer.dB, 0, R.dB[0] + 14, [['信念变化 ΔB', ''], ['k', 'sub']], { class: 'rl' });
   txs(layer.f, 0, R.f[0] + 14, [['权重', '']], { class: 'rl' });
-  txs(layer.f, 0, R.f[0] + 31, [['(1 − λ) + λw', ''], ['k', 'sub']], { class: 'rl2' });
+  txs(layer.f, 0, R.f[0] + 31, [['1 + λ(w', ''], ['k', 'sub'], [' − 1)', '']], { class: 'rl2' });
   tx(layer.f, 0, R.f[0] + 53, '1.00 即 GRPO', { class: 'rl2' });
   TURNS.forEach((t, i) => {
     const x = L.lw + i * cw + 8;

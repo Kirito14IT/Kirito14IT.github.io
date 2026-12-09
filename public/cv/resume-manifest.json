@@ -4,19 +4,19 @@
                     "en":  {
                                "path":  "/cv/ZhihuaWang_cv_en.pdf",
                                "updatedDate":  "2026-12-09",
-                               "sha256":  "b51ca79e1a2079b3af1b74385181be79dbc291816154a519bedb2231791cc75b",
+                               "sha256":  "b09091af3bdd2cf5773a651dfa2a9dabe08b4f4f388e570a7b4f8babe7b8b591",
                                "pageCount":  2
                            },
                     "zh":  {
                                "path":  "/cv/ZhihuaWang_cv_cn_concise.pdf",
                                "updatedDate":  "2026-12-09",
-                               "sha256":  "80f61ddba96677f53b82de63a5304cc3cc52a017264c7d030f830bbf5cfe5a93",
+                               "sha256":  "7850e9ca7364ae2d906e170b5d8277cc8ece9e2a6bbe91ea6a8ea92e33818813",
                                "pageCount":  1
                            },
                     "zhDetailed":  {
                                        "path":  "/cv/ZhihuaWang_cv_cn.pdf",
                                        "updatedDate":  "2026-12-09",
-                                       "sha256":  "2a744b7f7287285eadf9338cc3a5fecab550a8e2c860e7400e94453834e8a95e",
+                                       "sha256":  "edeea78949801f5b95de795379a740ef64e14c8b37e030263b434582eadd18e2",
                                        "pageCount":  2
                                    }
                 }

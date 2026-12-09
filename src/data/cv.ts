@@ -179,7 +179,7 @@ const cvEn: CvData = {
     {
       date: "2026.12.09",
       emoji: "🎉",
-      html: `Our paper <a href="${scamWebPaperUrl}" target="_blank" rel="noopener noreferrer"><strong>${scamWebTitle}</strong></a> was accepted at <strong>AAAI 2027</strong>!`
+      html: `Our paper <strong>${scamWebTitle}</strong> was accepted at <strong>AAAI 2027</strong>!`
     },
     {
       date: "2026.11.04",
@@ -687,7 +687,7 @@ const cvZh: CvData = {
     {
       date: "2026.12.09",
       emoji: "🎉",
-      html: `我们的论文《<a href="${scamWebPaperUrl}" target="_blank" rel="noopener noreferrer"><strong>${scamWebTitle}</strong></a>》获 <strong>AAAI 2027</strong> 录用！`
+      html: `我们的论文《<strong>${scamWebTitle}</strong>》获 <strong>AAAI 2027</strong> 录用！`
     },
     {
       date: "2026.11.04",

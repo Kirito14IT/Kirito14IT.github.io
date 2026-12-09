@@ -240,12 +240,18 @@ ol,ul{list-style:none}
 .est .fine{font-size:13px;color:var(--mute);margin-top:6px;line-height:1.55}
 
 /* 9 next */
-.next{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;row-gap:52px;margin-top:12px}
-.nx{border-top:2px solid var(--ink);padding-top:18px;display:grid;grid-template-columns:80px 1fr}
-.nx .n{font-size:60px;font-weight:700;color:var(--ikb);line-height:.9;letter-spacing:-.03em}
-.nx h3{font-size:28px;line-height:1.3;margin-bottom:12px}
-.nx p{font-size:19px;line-height:1.65;color:var(--ink2)}
-.nx .mine{margin-top:12px;font-size:16px;color:var(--mute)}
+/* 07 improvements: three columns whose rows line up */
+.imp{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,auto);column-gap:56px;margin-top:4px}
+.imp-c{display:grid;grid-row:span 4;grid-template-rows:subgrid;border-top:2px solid var(--ink)}
+.imp-h{display:flex;align-items:baseline;gap:18px;padding:18px 0 14px}
+.imp-n{font-size:56px;font-weight:700;color:var(--ikb);line-height:.9;letter-spacing:-.03em}
+.imp-h h3{font-size:30px;line-height:1.3}
+.imp-b{border-top:1px solid var(--hair);padding:16px 0 20px}
+.imp-l{font-size:16px;font-weight:700;color:var(--mute);letter-spacing:.06em;margin-bottom:8px}
+.imp-fix .imp-l{color:var(--ikb)}
+.imp-b p:not(.imp-l){font-size:21px;line-height:1.6;color:var(--ink2)}
+.imp-res p:not(.imp-l){color:var(--ink);font-weight:700}
+.imp-b b{white-space:nowrap}
 
 /* 10 Q&A */
 .qa{display:grid;grid-template-columns:560px 1fr;column-gap:56px}
@@ -483,9 +489,34 @@ ol,ul{list-style:none}
     </div>
   </section>
 
-  <!-- 7 results -->
+  <!-- 7 improvements -->
+  <section class="slide" id="s-improve" data-title="改进" data-steps="2">
+    <header class="sh"><div class="no"><span>07</span></div><div><p class="kick">进一步改进点</p><h2>数据提效、Reward 改进、算法细化</h2></div></header>
+    <div class="imp">
+      <div class="imp-c">
+        <div class="imp-h"><span class="imp-n">1</span><h3>数据提效</h3></div>
+        <div class="imp-b"><p class="imp-l">还存在的问题</p><p>有很多太简单或太难的题在组内会 8/8 全对或 0/8 全错，导致 GRPO 组内优势为 0、白算梯度。</p></div>
+        <div class="imp-b imp-fix"><p class="imp-l">改进</p><p>用 SFT 后的 8B 模型提前跑一遍 Pass@8，剔除全对/全错样本，只用 8B 能“够得着”的中等难度题做强化学习。</p></div>
+        <div class="imp-b imp-res"><p class="imp-l">结果</p><p>更少步数达到同等/更高精度，有效缓解 8B 在难题上的探索崩溃。</p></div>
+      </div>
+      <div class="imp-c" data-step="1">
+        <div class="imp-h"><span class="imp-n">2</span><h3>Reward 改进</h3></div>
+        <div class="imp-b"><p class="imp-l">还存在的问题</p><p>现在 8B 模型可能容易为了刷过程分，在简单题上反复搜或重复调用 crop 等工具。</p></div>
+        <div class="imp-b imp-fix"><p class="imp-l">改进</p><p>在答对（r<sub>acc</sub>=1）的样本里引入温和的冗余调用/轮次惩罚（比如重复发相同 query 扣分）。</p></div>
+        <div class="imp-b imp-res"><p class="imp-l">收益</p><p>平均交互轮数（Tool Turns）下降，同时准确率基本不掉点。</p></div>
+      </div>
+      <div class="imp-c" data-step="2">
+        <div class="imp-h"><span class="imp-n">3</span><h3>算法细化</h3></div>
+        <div class="imp-b"><p class="imp-l">还存在的问题</p><p>Fatal-Aware GRPO 遇到致命错误时，它没有细区分“外部接口超时”和“模型自己调错参数/死循环”。</p></div>
+        <div class="imp-b imp-fix"><p class="imp-l">改进</p><p>将致命错误拆为 <b>Infra-fatal</b>（网络/API 挂了，保持原版单边截断，不冤枉模型）和 <b>Policy-fatal</b>（模型输出非法工具参数或连续重复调用，在出错步给轻度负反馈）。</p></div>
+        <div class="imp-b imp-res"><p class="imp-l">结果</p><p>最终在保持准确率的前提下明显压低了平均工具调用轮数。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 results -->
   <section class="slide" id="s7" data-title="结果" data-steps="2">
-    <header class="sh"><div class="no"><span>07</span></div><div><p class="kick">结果</p><h2>同规模开源智能体最好，平均分也高于直接作答的 GPT-5</h2></div></header>
+    <header class="sh"><div class="no"><span>08</span></div><div><p class="kick">结果</p><h2>同规模开源智能体最好，平均分也高于直接作答的 GPT-5</h2></div></header>
     <div class="res">
       <div class="chart">
         <div class="legend2" id="resLegend"></div>
@@ -504,9 +535,9 @@ ol,ul{list-style:none}
     </div>
   </section>
 
-  <!-- 8 engineering -->
+  <!-- 9 engineering -->
   <section class="slide" id="s8" data-title="落地" data-steps="0">
-    <header class="sh"><div class="no"><span>08</span></div><div><p class="kick">落地 · 24 卡，每卡 24 GB</p><h2>24 卡跑通全流程，靠的是一本显存账</h2></div></header>
+    <header class="sh"><div class="no"><span>09</span></div><div><p class="kick">落地 · 24 卡，每卡 24 GB</p><h2>24 卡跑通全流程，靠的是一本显存账</h2></div></header>
     <div class="eng">
       <ol class="plist">
         <li><span class="n">1</span><div><div class="t">数据注册</div><div class="d"><code>register_rl_dataset.sh</code> 把 RL 题目注册进 rLLM，训练与验证按 9 : 1 划分</div></div></li>
@@ -523,17 +554,6 @@ ol,ul{list-style:none}
         <p class="sum" id="estSum"></p>
         <p class="fine" id="estFine"></p>
       </div>
-    </div>
-  </section>
-
-  <!-- 9 next -->
-  <section class="slide" id="s9" data-title="下一步" data-steps="3">
-    <header class="sh"><div class="no"><span>09</span></div><div><p class="kick">下一步</p><h2>接下来想继续做的四件事</h2></div></header>
-    <div class="next">
-      <div class="nx"><div class="n">1</div><div><h3>感知：把工具调用沉淀成感知能力</h3><p>crop、OCR、Grounding 这类感知调用的成功轨迹，回流成 OCR / Grounding 专家数据，让基座在不调工具时也看得更准。</p><p class="mine">相关经验：ScamWeb 的证据框标注与 Grounding 评测</p></div></div>
-      <div class="nx" data-step="1"><div class="n">2</div><div><h3>视频与长上下文：管住几万 token 的轨迹</h3><p>视频天然是长上下文：把 crop 扩展到时间维度，做片段检索与关键帧定位；再配合轨迹压缩与记忆管理，把长程搜索放进有限上下文。</p><p class="mine">相关经验：MemHarmBench 的跨会话记忆评测</p></div></div>
-      <div class="nx" data-step="2"><div class="n">3</div><div><h3>蒸馏：把强 Agent 的搜索能力压到小模型</h3><p>用强 Agent 的轨迹做 on-policy distillation，逐 token 对齐教师分布，信号比只看结果的奖励更密。</p><p class="mine">相关经验：SafeCodeRL 的 SFT + PPO 训练链路</p></div></div>
-      <div class="nx" data-step="3"><div class="n">4</div><div><h3>自我迭代：让 Agent 参与造题</h3><p>用当前模型筛出“刚好做不出”的题，按难度回流到下一轮 RL，形成造题、训练、再造题的循环。</p><p class="mine">相关经验：SafeCodeRL 的可验证奖励设计</p></div></div>
     </div>
   </section>
 
